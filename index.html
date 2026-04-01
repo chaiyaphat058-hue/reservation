@@ -8,9 +8,67 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="validate.js"></script>
   <script src="priceCal.js"></script>
+  <script>
+    // เมื่อหน้าเว็บโหลดเสร็จ ให้แสดง Popup ทันที
+window.onload = function() {
+    document.getElementById("promoModal").style.display = "block";
+}
+
+// เมื่อคลิกที่ปุ่มกากบาท ให้ซ่อน Popup
+document.querySelector(".close-btn").onclick = function() {
+    document.getElementById("promoModal").style.display = "none";
+}
+
+// (Optional) เมื่อคลิกที่พื้นหลังมืดข้างนอก Popup ให้ซ่อนเหมือนกัน
+window.onclick = function(event) {
+    let modal = document.getElementById("promoModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+  </script>
+  <style>
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.8); 
+}
+
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 40%;
+  position: relative;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+
+.close-btn {
+  position: absolute;
+  right: 15px; top: 10px;
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close-btn:hover { color: black; }
+  </style>
 </head>
 <body>
-
+<div id="promoModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2 style="text-align:center;">งานสัมมนาน่าสนใจ ลงทะเบียนด่วน!!!</h2>
+    <img src="https://raw.githubusercontent.com/watsawee/reservation/main/img/promo.png" alt="Promotion" style="width:100%; border-radius: 8px;">
+  </div>
+</div>
 <div class="container mt-3">
   <h2>Online Reservation System</h2><br>
   <ul class="nav nav-tabs">
