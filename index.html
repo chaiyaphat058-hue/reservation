@@ -8,6 +8,33 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="validate.js"></script>
   <script src="priceCal.js"></script>
+  <style>
+.tab {
+  overflow: hidden;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  transition: 0.3s;
+  color: #007bff;
+}
+.tab button:hover {
+  background-color: #ddd;
+}
+.tab button.active {
+  border-bottom: 2px solid #007bff;
+  font-weight: bold;
+}
+.tabcontent {
+  padding: 6px 12px;
+}
+  </style>
 </head>
 <body>
 
@@ -65,7 +92,40 @@
     <button type="submit" class="btn btn-primary">Book</button>
     <button type="reset" class="btn btn-primary">Reset</button>
 </form><br><br>
+  <div class="tab">
+  <button class="tablinks active" onclick="openTab(event, 'Booking')">Tickets booking</button>
+  <button class="tablinks" onclick="openTab(event, 'Event1')">Event#1</button>
+  <button class="tablinks" onclick="openTab(event, 'Event2')">Event#2</button>
 </div>
+
+<div id="Booking" class="tabcontent" style="display:block;">
+  </div>
+
+<div id="Event1" class="tabcontent" style="display:none;">
+  <h3>Alicia Keys World Tour</h3>
+  <p>รายละเอียดคอนเสิร์ต...</p>
+</div>
+
+<div id="Event2" class="tabcontent" style="display:none;">
+  <h3>Data Analytics for MarTech</h3>
+  <p>รายละเอียดสัมมนา...</p>
+</div>
+</div>
+  <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
 
 </body>
 </html>
